@@ -49,7 +49,6 @@ export function renderProfile(user) {
   result.append(card);
 }
 
-
 export function renderAnalytics(analytics) {
   const container = document.querySelector("#analytics-container");
   container.innerHTML = "";
@@ -122,4 +121,51 @@ export function renderAnalytics(analytics) {
   });
 
   container.append(repoGrid);
+
+  const chartContainer = document.createElement("div");
+  chartContainer.className = "mt-8 max-w-xl rounded-xl border bg-white p-6";
+
+  const chartHeading = document.createElement("h2");
+  chartHeading.className = "mb-5 text-xl font-bold";
+  chartHeading.textContent = "Programming Languages";
+
+  const canvas = document.createElement("canvas");
+  canvas.id = "languageChart";
+
+  chartContainer.append(chartHeading, canvas);
+  container.append(chartContainer);
+  const languages = Object.keys(analytics.languageStats);
+  const counts = Object.values(analytics.languageStats);
+
+  Chart.getChart(canvas)?.destroy();
+
+  if (languages.length === 0) {
+    chartContainer.append("No language data available");
+  } else {
+    new Chart(canvas, {
+      type: "doughnut",
+
+      data: {
+        labels: languages,
+
+        datasets: [
+          {
+            label: "Repositories",
+            data: counts,
+            borderWidth: 2,
+            hoverOffset: 8,
+          },
+        ],
+      },
+
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: "bottom",
+          },
+        },
+      },
+    });
+  }
 }
