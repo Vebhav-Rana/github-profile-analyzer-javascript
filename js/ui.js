@@ -1,5 +1,5 @@
 export function renderProfile(user) {
-  const result = document.querySelector("#result");
+  const result = document.querySelector("#profile-container");
 
   // Clear previous results
   result.innerHTML = "";
@@ -47,4 +47,79 @@ export function renderProfile(user) {
   // Assemble card
   card.append(avatar, name, username, bio, stats, link);
   result.append(card);
+}
+
+
+export function renderAnalytics(analytics) {
+  const container = document.querySelector("#analytics-container");
+  container.innerHTML = "";
+
+  // Statistics
+  const stats = document.createElement("div");
+  stats.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6";
+
+  const statItems = [
+    { label: "Total Stars", value: analytics.totalStars },
+    { label: "Total Forks", value: analytics.totalForks },
+    { label: "Original Repos", value: analytics.originalRepos },
+    { label: "Forked Repos", value: analytics.forkedRepos },
+  ];
+
+  statItems.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "rounded-xl border bg-white p-5 shadow-sm";
+
+    const label = document.createElement("p");
+    label.className = "text-sm text-gray-500";
+    label.textContent = item.label;
+
+    const value = document.createElement("h3");
+    value.className = "mt-2 text-2xl font-bold";
+    value.textContent = item.value.toLocaleString();
+
+    card.append(label, value);
+    stats.append(card);
+  });
+
+  container.append(stats);
+
+  // Top repositories heading
+  const heading = document.createElement("h2");
+  heading.className = "mt-8 mb-4 text-xl font-bold";
+  heading.textContent = "Top Repositories";
+
+  container.append(heading);
+
+  // Repository cards
+  const repoGrid = document.createElement("div");
+  repoGrid.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4";
+
+  analytics.topRepos.forEach((repo) => {
+    const card = document.createElement("div");
+    card.className = "rounded-xl border bg-white p-5 shadow-sm";
+
+    const name = document.createElement("h3");
+    name.className = "font-semibold text-lg";
+    name.textContent = repo.name;
+
+    const description = document.createElement("p");
+    description.className = "mt-2 text-sm text-gray-600";
+    description.textContent = repo.description || "No description available";
+
+    const details = document.createElement("p");
+    details.className = "mt-4 text-sm text-gray-500";
+    details.textContent = `⭐ ${repo.stargazers_count}  |  Forks: ${repo.forks_count}  |  ${repo.language || "Unknown"}`;
+
+    const link = document.createElement("a");
+    link.href = repo.html_url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View Repository →";
+    link.className = "mt-4 inline-block text-blue-600 hover:underline";
+
+    card.append(name, description, details, link);
+    repoGrid.append(card);
+  });
+
+  container.append(repoGrid);
 }
