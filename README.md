@@ -1,6 +1,6 @@
 # GitHub Profile Analyzer
 
-A simple GitHub Profile Analyzer built using **HTML, Tailwind CSS and Vanilla JavaScript**. It fetches public GitHub profile and repository data through the GitHub REST API and generates useful insights.
+A simple GitHub Profile Analyzer built using **HTML, Tailwind CSS and Vanilla JavaScript** for learning core js concepts. It fetches public GitHub profile and repository data through the GitHub REST API and generates useful insights.
 
 ## Features
 
